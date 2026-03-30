@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carbon Chain</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">🌿 Carbon Chain</div>
+    <button id="connectBtn" onclick="connectWallet()">Connect Wallet</button>
+  </header>
+
+  <main>
+    <!-- Dashboard -->
+    <section class="card" id="dashboard" style="display:none">
+      <h2>Dashboard</h2>
+      <p>Wallet: <span id="walletAddress" class="highlight">—</span></p>
+      <p>Balance: <span id="balance" class="highlight">—</span> credits</p>
+      <p>Total Supply: <span id="totalSupply" class="highlight">—</span> credits</p>
+    </section>
+
+    <!-- Mint Credits (Admin only) -->
+    <section class="card" id="mintSection" style="display:none">
+      <h2>Mint Credits <span class="badge">Admin</span></h2>
+      <p class="note">Only the contract owner can mint new credits.</p>
+      <input type="text" id="mintTo" placeholder="Recipient Address (0x...)" />
+      <input type="number" id="mintAmount" placeholder="Amount (tons CO₂)" min="1" />
+      <button id="mintBtn" onclick="mintCredits()">Mint Credits</button>
+    </section>
+
+    <!-- Transfer Credits -->
+    <section class="card" id="transferSection" style="display:none">
+      <h2>Transfer Credits</h2>
+      <input type="text" id="transferTo" placeholder="Recipient Address (0x...)" />
+      <input type="number" id="transferAmount" placeholder="Amount (tons CO₂)" min="1" />
+      <button id="transferBtn" onclick="transferCredits()">Transfer Credits</button>
+    </section>
+
+    <!-- Retire Credits -->
+    <section class="card" id="retireSection" style="display:none">
+      <h2>Retire Credits</h2>
+      <p class="note">Retired credits are permanently removed from circulation and cannot be reused.</p>
+      <input type="number" id="retireAmount" placeholder="Amount (tons CO₂)" min="1" />
+      <button id="retireBtn" class="danger" onclick="retireCredits()">Retire Credits</button>
+    </section>
+
+    <!-- Status -->
+    <div id="status" class="status" style="display:none"></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
